@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Spice Garden — South Indian Restaurant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fdf8f0;
+      color: #3d2f1e;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 99;
+      background: #fffdf7;
+      border-bottom: 2px solid #e8d5b0;
+      padding: 0 6%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+      box-shadow: 0 2px 10px rgba(180,140,80,0.08);
+    }
+    .logo { font-family: 'Merriweather', serif; font-size: 1.2rem; color: #9b6c2f; font-weight: 700; }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+    .nav-links a { color: #7a6045; text-decoration: none; font-size: 0.88rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: #9b6c2f; }
+    .nav-btn { background: #c8935a; color: #fffdf7; padding: 0.45rem 1.2rem; border-radius: 20px; font-size: 0.85rem; font-weight: 500; text-decoration: none; transition: background 0.2s; }
+    .nav-btn:hover { background: #9b6c2f; }
+
+    /* HERO */
+    #home {
+      background: linear-gradient(135deg, #fdf3e3 0%, #fcebd4 60%, #fdf8f0 100%);
+      padding: 70px 6% 60px;
+      display: flex; align-items: center; gap: 3rem;
+      border-bottom: 1px solid #e8d5b0;
+    }
+    .hero-text { flex: 1; }
+    .hero-badge {
+      display: inline-block; background: #fcebd4; color: #9b6c2f;
+      border: 1px solid #e8c990; border-radius: 20px;
+      font-size: 0.75rem; font-weight: 500; padding: 0.3rem 0.9rem;
+      margin-bottom: 1.2rem;
+    }
+    h1 { font-family: 'Merriweather', serif; font-size: 2.4rem; color: #2c1d0e; line-height: 1.25; margin-bottom: 1rem; }
+    h1 span { color: #c8935a; }
+    .hero-desc { color: #7a6045; font-size: 0.95rem; max-width: 420px; margin-bottom: 2rem; }
+    .hero-btns { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+    .btn-main { background: #c8935a; color: #fffdf7; padding: 0.7rem 1.6rem; border-radius: 25px; font-size: 0.9rem; font-weight: 500; text-decoration: none; transition: background 0.2s; }
+    .btn-main:hover { background: #9b6c2f; }
+    .btn-soft { background: #fffdf7; color: #9b6c2f; border: 1.5px solid #e8c990; padding: 0.7rem 1.6rem; border-radius: 25px; font-size: 0.9rem; font-weight: 500; text-decoration: none; transition: all 0.2s; }
+    .btn-soft:hover { background: #fcebd4; }
+    .hero-image {
+      flex: 1; max-width: 360px;
+      background: linear-gradient(135deg, #fcebd4, #f5dbb8);
+      border-radius: 20px; aspect-ratio: 4/3;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem; border: 2px solid #e8c990;
+    }
+    .hero-stats { display: flex; gap: 2rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e8d5b0; }
+    .stat-num { font-family: 'Merriweather', serif; font-size: 1.6rem; color: #c8935a; font-weight: 700; display: block; }
+    .stat-lbl { font-size: 0.75rem; color: #a08060; }
+
+    /* SECTIONS */
+    section { padding: 60px 6%; }
+    .section-label { font-size: 0.75rem; font-weight: 600; color: #c8935a; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    h2 { font-family: 'Merriweather', serif; font-size: 1.9rem; color: #2c1d0e; margin-bottom: 0.6rem; }
+    .underline { width: 40px; height: 3px; background: linear-gradient(90deg, #c8935a, #e8c990); border-radius: 2px; margin-bottom: 1.8rem; }
+
+    /* ABOUT */
+    #about { background: #fffdf7; border-top: 1px solid #f0e2c8; border-bottom: 1px solid #f0e2c8; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+    .about-img {
+      background: linear-gradient(135deg, #fcebd4, #f5e0c0);
+      border-radius: 16px; aspect-ratio: 4/3;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem; border: 1.5px solid #e8c990;
+    }
+    .about-text p { color: #7a6045; margin-bottom: 0.9rem; font-size: 0.93rem; }
+    .badges { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.2rem; }
+    .badge { background: #fcebd4; color: #9b6c2f; border: 1px solid #e8c990; border-radius: 20px; font-size: 0.75rem; font-weight: 500; padding: 0.25rem 0.8rem; }
+
+    /* MENU */
+    #menu { background: #fdf8f0; }
+    .menu-tabs { display: flex; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap; }
+    .tab {
+      padding: 0.45rem 1.1rem; border-radius: 20px; border: 1.5px solid #e8d5b0;
+      background: #fffdf7; color: #9a7a55; font-family: 'Poppins', sans-serif;
+      font-size: 0.82rem; font-weight: 500; cursor: pointer; transition: all 0.18s;
+    }
+    .tab.active, .tab:hover { background: #c8935a; color: #fffdf7; border-color: #c8935a; }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; }
+    .card {
+      background: #fffdf7; border: 1.5px solid #f0e2c8; border-radius: 14px;
+      padding: 1.2rem; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { border-color: #e8c990; box-shadow: 0 4px 18px rgba(180,130,60,0.1); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.4rem; }
+    .card-name { font-weight: 600; font-size: 0.95rem; color: #2c1d0e; }
+    .card-price { font-weight: 600; color: #c8935a; font-size: 0.95rem; }
+    .card-desc { color: #9a7a55; font-size: 0.83rem; line-height: 1.55; }
+    .card-tag { display: inline-block; margin-top: 0.7rem; background: #fcebd4; color: #9b6c2f; border-radius: 10px; font-size: 0.7rem; font-weight: 500; padding: 0.18rem 0.6rem; }
+
+    /* CONTACT */
+    #contact { background: #fffdf7; border-top: 1px solid #f0e2c8; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 3rem; }
+    .info-cards { display: flex; flex-direction: column; gap: 1rem; }
+    .info-card { background: #fdf8f0; border: 1.5px solid #f0e2c8; border-radius: 12px; padding: 1rem 1.3rem; }
+    .info-label { font-size: 0.72rem; font-weight: 600; color: #c8935a; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.25rem; }
+    .info-val { font-size: 0.88rem; color: #6b5035; }
+    .form { display: flex; flex-direction: column; gap: 0.9rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+    .fg { display: flex; flex-direction: column; gap: 0.3rem; }
+    .fg label { font-size: 0.75rem; font-weight: 500; color: #9a7a55; text-transform: uppercase; letter-spacing: 0.06em; }
+    .fg input, .fg textarea, .fg select {
+      border: 1.5px solid #e8d5b0; border-radius: 10px;
+      padding: 0.6rem 0.9rem; font-family: 'Poppins', sans-serif;
+      font-size: 0.88rem; color: #3d2f1e; background: #fdf8f0; transition: border-color 0.2s; resize: none;
+    }
+    .fg input:focus, .fg textarea:focus, .fg select:focus { outline: none; border-color: #c8935a; background: #fffdf7; }
+    .fg textarea { height: 100px; }
+    .submit-btn {
+      background: #c8935a; color: #fffdf7; border: none; padding: 0.75rem 1.8rem;
+      border-radius: 25px; font-family: 'Poppins', sans-serif; font-size: 0.9rem;
+      font-weight: 500; cursor: pointer; transition: background 0.2s; align-self: flex-start;
+    }
+    .submit-btn:hover { background: #9b6c2f; }
+    #msg { font-size: 0.83rem; color: #6a9a6a; display: none; }
+
+    /* FOOTER */
+    footer {
+      background: #2c1d0e; color: #c8a878;
+      padding: 1.8rem 6%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem;
+    }
+    .f-logo { font-family: 'Merriweather', serif; color: #e8c990; font-size: 1rem; }
+    .f-copy { font-size: 0.78rem; }
+
+    @media (max-width: 700px) {
+      #home { flex-direction: column; padding: 50px 6% 40px; }
+      .hero-image { max-width: 100%; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 1.8rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .nav-links, .nav-btn { display: none; }
+      h1 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">🍛 Spice Garden</div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-btn">Book Table</a>
+</nav>
+
+<section id="home">
+  <div class="hero-text">
+    <span class="hero-badge">📍 T. Nagar, Chennai</span>
+    <h1>Taste the Real<br><span>South India</span></h1>
+    <p class="hero-desc">Homestyle dosas, idlis and curries made fresh every morning — just like your grandma used to make.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-main">See Menu</a>
+      <a href="#contact" class="btn-soft">Book a Table</a>
+    </div>
+    <div class="hero-stats">
+      <div><span class="stat-num">15+</span><span class="stat-lbl">Years open</span></div>
+      <div><span class="stat-num">80+</span><span class="stat-lbl">Dishes</span></div>
+      <div><span class="stat-num">4.8★</span><span class="stat-lbl">Rating</span></div>
+    </div>
+  </div>
+  <div class="hero-image">🍽️</div>
+</section>
+
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img">🧑‍🍳</div>
+    <div class="about-text">
+      <p class="section-label">Our Story</p>
+      <h2>A Family Kitchen Since 2008</h2>
+      <div class="underline"></div>
+      <p>Spice Garden started as a small tiffin stall by the Krishnan family. Today it's a full restaurant — but the recipes and the love are exactly the same.</p>
+      <p>We use fresh spices sourced directly from Kerala and Tamil Nadu. No shortcuts, no frozen food. Everything is made fresh each morning.</p>
+      <div class="badges">
+        <span class="badge">100% Vegetarian</span>
+        <span class="badge">No Preservatives</span>
+        <span class="badge">Family Recipes</span>
+        <span class="badge">Made Fresh Daily</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <p class="section-label">What We Serve</p>
+  <h2>Our Menu</h2>
+  <div class="underline"></div>
+  <div class="menu-tabs">
+    <button class="tab active" onclick="filterItems('all',this)">All Items</button>
+    <button class="tab" onclick="filterItems('breakfast',this)">Breakfast</button>
+    <button class="tab" onclick="filterItems('meals',this)">Meals</button>
+    <button class="tab" onclick="filterItems('snacks',this)">Snacks</button>
+    <button class="tab" onclick="filterItems('drinks',this)">Drinks</button>
+  </div>
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<section id="contact">
+  <p class="section-label">Reach Us</p>
+  <h2>Visit or Book a Table</h2>
+  <div class="underline"></div>
+  <div class="contact-grid">
+    <div class="info-cards">
+      <div class="info-card"><div class="info-label">Address</div><div class="info-val">42, Anna Salai, T. Nagar<br>Chennai — 600 017</div></div>
+      <div class="info-card"><div class="info-label">Timings</div><div class="info-val">Mon – Sat: 7 AM – 10 PM<br>Sunday: 7 AM – 3 PM</div></div>
+      <div class="info-card"><div class="info-label">Phone</div><div class="info-val">+91 98400 12345</div></div>
+      <div class="info-card"><div class="info-label">Email</div><div class="info-val">hello@spicegarden.in</div></div>
+    </div>
+    <form class="form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="fg"><label>Your Name</label><input type="text" placeholder="e.g. Ramesh Kumar" required/></div>
+        <div class="fg"><label>Phone</label><input type="tel" placeholder="+91 XXXXX XXXXX"/></div>
+      </div>
+      <div class="fg"><label>Date &amp; Time</label><input type="datetime-local"/></div>
+      <div class="fg">
+        <label>Number of Guests</label>
+        <select>
+          <option>1 person</option><option>2 people</option>
+          <option selected>3–4 people</option><option>5–6 people</option><option>7+ people</option>
+        </select>
+      </div>
+      <div class="fg"><label>Special Request</label><textarea placeholder="Any dietary needs or special occasion?"></textarea></div>
+      <button type="submit" class="submit-btn">Book Table</button>
+      <span id="msg">✅ Booking received! We'll call you to confirm.</span>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="f-logo">🍛 Spice Garden</div>
+  <div class="f-copy">© 2024 Spice Garden · Built with HTML/CSS/JS · Internship Task 3</div>
+</footer>
+
+<script>
+const items = [
+  { name:'Masala Dosa',    desc:'Crispy dosa with spiced potato filling, chutney and sambar.',    price:'₹80',  cat:'breakfast', tag:'Bestseller' },
+  { name:'Idli Sambar',    desc:'Soft steamed idlis with hot sambar and three chutneys.',          price:'₹60',  cat:'breakfast', tag:'Classic' },
+  { name:'Pongal',         desc:'Creamy rice-lentil porridge with pepper, cumin and ghee.',        price:'₹70',  cat:'breakfast', tag:'' },
+  { name:'Rava Upma',      desc:'Semolina cooked with onions, mustard seeds and curry leaves.',    price:'₹55',  cat:'breakfast', tag:'' },
+  { name:'Full Meals',     desc:'Banana-leaf meal with rice, rasam, sambar, 4 curries and sweet.', price:'₹150', cat:'meals',     tag:'Popular' },
+  { name:'Mini Meals',     desc:'Rice, one curry, rasam and a sweet. Great for lunch.',            price:'₹100', cat:'meals',     tag:'' },
+  { name:'Bisi Bele Bath', desc:'Karnataka-style rice, lentils and vegetables with ghee.',         price:'₹120', cat:'meals',     tag:'' },
+  { name:'Medu Vada',      desc:'Crispy lentil donuts with coconut chutney. Hot and fresh.',       price:'₹50',  cat:'snacks',    tag:'' },
+  { name:'Onion Bajji',    desc:'Spiced onion fritters — perfect evening snack with tea.',         price:'₹40',  cat:'snacks',    tag:'' },
+  { name:'Filter Coffee',  desc:'Classic South Indian decoction coffee with frothy milk.',         price:'₹35',  cat:'drinks',    tag:'Must Try' },
+  { name:'Nannari Sherbet',desc:'Refreshing sarsaparilla root drink with lemon.',                 price:'₹45',  cat:'drinks',    tag:'' },
+];
+function renderMenu(list) {
+  document.getElementById('menuGrid').innerHTML = list.map(i => `
+    <div class="card">
+      <div class="card-top"><span class="card-name">${i.name}</span><span class="card-price">${i.price}</span></div>
+      <p class="card-desc">${i.desc}</p>
+      ${i.tag ? `<span class="card-tag">${i.tag}</span>` : ''}
+    </div>`).join('');
+}
+function filterItems(cat, btn) {
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderMenu(cat === 'all' ? items : items.filter(i => i.cat === cat));
+}
+function handleSubmit(e) {
+  e.preventDefault();
+  const m = document.getElementById('msg');
+  m.style.display = 'block';
+  setTimeout(() => m.style.display = 'none', 4000);
+}
+renderMenu(items);
+</script>
+</body>
+</html>
